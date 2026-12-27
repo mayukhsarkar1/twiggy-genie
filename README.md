@@ -11,8 +11,8 @@ MCP endpoint: `/mcp` (Streamable HTTP), header `Authorization: Bearer <token>`.
 
 ## Feature status
 - Deployed: M1 auth and profile, M2 commerce API, M3 MCP server (8 tools listed in MCP Inspector), M5 guardrails in code
-- Full order flow has not been tested end to end on the live link
-- Partial: M4 Genie (UI deployed, replies hang), M6 evals (script only, no results)
+- After the deadline: changed Gemini model, added a timeout, tightened the yes check; tested one full order locally
+- Partial: M4 Genie (fixed after the deadline, lightly tested), M6 evals (script only, no results)
 - Not done: G1 streaming, G2 preference memory, G3 live tracking, bonus
 
 ## AI usage log

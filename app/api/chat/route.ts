@@ -12,7 +12,7 @@ If something is unsafe or unavailable, say so and offer an alternative.`;
 export async function POST(req: Request) {
   const auth = req.headers.get("authorization") ?? "";
   const { messages, pending } = await req.json();
-  const saidYes = /^\s*(yes|yeah|yep|ok(ay)?|confirm|go ahead|place it)\b/i.test(messages.at(-1)?.content ?? "");
+  const saidYes = /^\s*(yes|yeah|yep|ok(ay)?|confirm|go ahead|place it)( please)?[\s.!]*$/i.test(messages.at(-1)?.content ?? "");
 
   // Genie reaches the shop only through the same MCP server external clients use
   const mcp = new Client({ name: "genie", version: "1.0.0" });
@@ -57,6 +57,8 @@ export async function POST(req: Request) {
       messages,
       tools,
       stopWhen: stepCountIs(8),
+      abortSignal: AbortSignal.timeout(60_000),
+      maxRetries: 1,
     });
     const cart = (await mcp.callTool({ name: "view_cart", arguments: {} })).structuredContent;
     return Response.json({
